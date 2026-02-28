@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qeydiyyat - Epic Games Platform</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="page">
+    <header class="header">
+        <div class="logo">
+            <span class="logo-mark">EPIC</span>
+            <span class="logo-text">Games Store</span>
+        </div>
+        <nav class="nav">
+            <a href="/">Ana səhifə</a>
+            <a href="/#catalog">Oyun kataloqu</a>
+            <a href="/#developers">Geliştiricilər</a>
+        </nav>
+        <div class="auth-buttons">
+            <a href="/login.html" class="btn btn-outline">Giriş</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="section section-split">
+            <div class="section-left">
+                <h2>Yeni istifadəçi qeydiyyatı</h2>
+                <p>
+                    Buradan yeni hesab aça bilərsiniz. İlk açılan hesab avtomatik olaraq
+                    <strong>PLATFORM_ADMIN</strong>, növbəti qeydiyyatlar isə <strong>PLAYER</strong> rolu alır.
+                </p>
+                <ul class="feature-list">
+                    <li><span>👑</span> İlk qeydiyyat: PLATFORM_ADMIN rolu</li>
+                    <li><span>🎮</span> Sonrakılar: PLAYER rolu</li>
+                    <li><span>🛡️</span> Rollar Spring Security ilə idarə olunur</li>
+                </ul>
+            </div>
+            <div class="section-right">
+                <div class="panel-card">
+                    <div class="panel-header">
+                        <span>Qeydiyyat forması</span>
+                        <span class="status-pill status-pill--player">REGISTER</span>
+                    </div>
+                    <form class="panel-form" id="register-form">
+                        <div class="field">
+                            <label>İstifadəçi adı</label>
+                            <input type="text" name="username" required>
+                        </div>
+                        <div class="field">
+                            <label>Email</label>
+                            <input type="email" name="email" required>
+                        </div>
+                        <div class="field">
+                            <label>Şifrə</label>
+                            <input type="password" name="password" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary full-width">
+                            Qeydiyyatı tamamla
+                        </button>
+                        <p class="form-note" id="register-message">
+                            Uğurlu qeydiyyatdan sonra əsas səhifəyə yönləndiriləcəksiniz.
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<script>
+    const registerForm = document.getElementById('register-form');
+    const registerMessage = document.getElementById('register-message');
+
+    registerForm.addEventListener('submit', async function (event) {
+        event.preventDefault();
+
+        const formData = new FormData(registerForm);
+        const payload = {
+            username: formData.get('username'),
+            email: formData.get('email'),
+            password: formData.get('password')
+        };
+
+        registerMessage.textContent = 'Qeydiyyat göndərilir...';
+        registerMessage.style.color = '#9ca3af';
+
+        try {
+            const response = await fetch('/api/auth/register', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(payload)
+            });
+
+            const body = await response.json().catch(() => null);
+
+            if (!response.ok || !body || body.success === false) {
+                const msg = body && body.message ? body.message : 'Qeydiyyat zamanı xəta baş verdi.';
+                registerMessage.textContent = msg;
+                registerMessage.style.color = '#f97373';
+                return;
+            }
+
+            localStorage.setItem('epicUser', JSON.stringify(body.data));
+            registerMessage.textContent = 'Qeydiyyat uğurludur, əsas səhifəyə yönləndirilirsiniz...';
+            registerMessage.style.color = '#4ade80';
+            window.setTimeout(() => {
+                window.location.href = '/';
+            }, 800);
+        } catch (e) {
+            registerMessage.textContent = 'Serverlə əlaqə alınmadı.';
+            registerMessage.style.color = '#f97373';
+        }
+    });
+</script>
+</body>
+</html>
+

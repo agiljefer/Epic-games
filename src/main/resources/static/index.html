@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Epic Games Platform</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="page">
+    <header class="header">
+        <div class="logo">
+            <span class="logo-mark">EPIC</span>
+            <span class="logo-text">Games Store</span>
+        </div>
+        <nav class="nav">
+            <a href="#hero">Ana səhifə</a>
+            <a href="#catalog">Oyun kataloqu</a>
+            <a href="#developers">Geliştiricilər</a>
+            <a href="#account">Hesabım</a>
+        </nav>
+        <div class="auth-buttons">
+            <a href="/login.html" class="btn btn-outline" id="btn-login-link">Giriş</a>
+            <a href="/register.html" class="btn btn-primary" id="btn-signup-link">Qeydiyyat</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero" id="hero">
+            <div class="hero-content">
+                <h1>Sevdiyiniz oyunları <span>kəşf edin</span></h1>
+                <p>
+                    Platforma admini, oyun geliştiricisi və oyunçu üçün ayrıca
+                    hazırlanmış müasir oyun platforması. Təhlükəsiz alış, zəngin kataloq,
+                    developer paneli – hamısı bir yerdə.
+                </p>
+                <div class="hero-actions">
+                    <a href="#catalog" class="btn btn-primary">Oyunlara bax</a>
+                    <a href="#developers" class="btn btn-ghost">
+                        Developer panelinə keç
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div>
+                        <span class="number" id="stat-games">120+</span>
+                        <span class="label">Aktiv oyun</span>
+                    </div>
+                    <div>
+                        <span class="number" id="stat-devs">35+</span>
+                        <span class="label">Geliştirici</span>
+                    </div>
+                    <div>
+                        <span class="number" id="stat-players">5k+</span>
+                        <span class="label">Oyunçu</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-showcase">
+                <div class="game-featured-card">
+                    <div class="badge">Featured</div>
+                    <img src="https://images.pexels.com/photos/9072305/pexels-photo-9072305.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                         alt="Featured game cover">
+                    <div class="overlay"></div>
+                    <div class="info">
+                        <h2>Cyber Arena: Neon Wars</h2>
+                        <p>Onlayn PvP, real vaxt döyüşlər, neon şəhər atmosferi.</p>
+                        <div class="meta">
+                            <span class="tag">Action</span>
+                            <span class="tag">PC</span>
+                            <span class="price">₼59.99</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="game-thumbnails">
+                    <div class="thumb-card small"></div>
+                    <div class="thumb-card medium"></div>
+                    <div class="thumb-card large"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="catalog">
+            <div class="section-header">
+                <div>
+                    <h2>Oyun kataloqu</h2>
+                    <p>Janr, qiymət, platforma və daha çox filtr ilə oyunları axtar.</p>
+                </div>
+                <div class="tabs">
+                    <button class="tab active" data-tab="all">Hamısı</button>
+                    <button class="tab" data-tab="popular">Populyar</button>
+                    <button class="tab" data-tab="new">Yeni</button>
+                    <button class="tab" data-tab="sale">Endirimdə</button>
+                </div>
+            </div>
+
+            <div class="filters">
+                <div class="field">
+                    <label>Axtarış</label>
+                    <div class="input-with-icon">
+                        <span class="icon">🔍</span>
+                        <input type="text" id="search-input" placeholder="Oyun adı, developer, janr...">
+                    </div>
+                </div>
+                <div class="field">
+                    <label>Janr</label>
+                    <select id="genre-filter">
+                        <option value="">Hamısı</option>
+                        <option value="action">Action</option>
+                        <option value="rpg">RPG</option>
+                        <option value="strategy">Strategy</option>
+                        <option value="sports">Sports</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label>Platforma</label>
+                    <select id="platform-filter">
+                        <option value="">Hamısı</option>
+                        <option value="pc">PC</option>
+                        <option value="xbox">Xbox</option>
+                        <option value="playstation">PlayStation</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label>Maks. qiymət</label>
+                    <input type="range" id="price-filter" min="10" max="200" value="120">
+                    <div class="range-value">
+                        <span id="price-value">₼120</span>
+                    </div>
+                </div>
+                <div class="field">
+                    <label>&nbsp;</label>
+                    <button class="btn btn-outline" id="reset-filters">Filtrləri sıfırla</button>
+                </div>
+            </div>
+
+            <div class="game-grid" id="game-grid">
+                <!-- JS ilə doldurulacaq -->
+            </div>
+        </section>
+
+        <section class="section section-split" id="developers">
+            <div class="section-left">
+                <h2>Geliştirici paneli</h2>
+                <p>
+                    Öz oyunlarını əlavə et, yenilə və satış statistikasına bax. Platforma admini
+                    sənin üçün rol təyin edir, sən isə sadəcə məzmununa fokuslanırsan.
+                </p>
+                <ul class="feature-list">
+                    <li><span>➕</span> Yeni oyun əlavə etmək</li>
+                    <li><span>✏️</span> Oyun məlumatlarını redaktə etmək</li>
+                    <li><span>📊</span> Satış & yüklənmə statistikası</li>
+                    <li><span>🏷️</span> Endirim və kampaniyalar tətbiq etmək</li>
+                </ul>
+                <button class="btn btn-primary" data-modal="developer-modal">
+                    Developer kimi daxil ol
+                </button>
+            </div>
+            <div class="section-right">
+                <div class="panel-card">
+                    <div class="panel-header">
+                        <span>Oyun əlavə et</span>
+                        <span class="status-pill status-pill--developer">DEVELOPER</span>
+                    </div>
+                    <form id="dev-add-game-form" class="panel-form">
+                        <div class="two-col">
+                            <div class="field">
+                                <label>Oyun adı</label>
+                                <input type="text" id="dev-game-name" placeholder="Məsələn: Space Legends">
+                            </div>
+                            <div class="field">
+                                <label>Qiymət (₼)</label>
+                                <input type="number" id="dev-game-price" min="0" step="1">
+                            </div>
+                        </div>
+                        <div class="two-col">
+                            <div class="field">
+                                <label>Janr</label>
+                                <select id="dev-game-genre">
+                                    <option value="action">Action</option>
+                                    <option value="adventure">Adventure</option>
+                                    <option value="rpg">RPG</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label>Platforma</label>
+                                <select id="dev-game-platform">
+                                    <option value="pc">PC</option>
+                                    <option value="xbox">Xbox</option>
+                                    <option value="playstation">PlayStation</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <label>Qısa təsvir</label>
+                            <textarea id="dev-game-description" rows="3"
+                                      placeholder="Oyun haqqında qısa məlumat yaz..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary full-width">
+                            Oyunu kataloqa əlavə et (simulyasiya)
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-split" id="account">
+            <div class="section-left">
+                <h2>Oyunçu hesabı & ödəniş</h2>
+                <p>
+                    Hesaba daxil ol, oyunları səbətə əlavə et və sadə ödəniş simulyasiyası ilə
+                    alışını tamamla. Bütün alışlar hesab tarixçəsində saxlanılır.
+                </p>
+                <div class="pill-group">
+                    <span class="status-pill status-pill--player">PLAYER</span>
+                    <span class="status-pill status-pill--admin">PLATFORM_ADMIN</span>
+                    <span class="status-pill status-pill--developer">DEVELOPER</span>
+                </div>
+                <ul class="feature-list">
+                    <li><span>🛒</span> Səbətə oyun əlavə etmək</li>
+                    <li><span>💳</span> Ödəniş simulyasiyası</li>
+                    <li><span>📁</span> Alış tarixçəsinə baxış</li>
+                    <li><span>🔐</span> Spring Security ilə qorunan API-lər</li>
+                </ul>
+            </div>
+            <div class="section-right">
+                <div class="panel-card">
+                    <div class="panel-header">
+                        <span>Hesabım</span>
+                        <button class="link-btn" id="toggle-account-view">
+                            Qeydiyyat / Giriş
+                        </button>
+                    </div>
+                    <div class="tabs small-tabs">
+                        <button class="tab active" data-tab="login">Giriş</button>
+                        <button class="tab" data-tab="register-player">Player qeydiyyatı</button>
+                        <button class="tab" data-tab="register-developer">Developer qeydiyyatı</button>
+                    </div>
+                    <div class="account-forms" id="account-forms">
+                        <!-- JS ilə doldurulacaq -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-left">
+            <div class="logo">
+                <span class="logo-mark">EPIC</span>
+                <span class="logo-text">Games Store</span>
+            </div>
+            <p class="footer-copy">
+                Bu layihə tədris məqsədi ilə hazırlanmış Epic Games klonudur.
+                Spring Boot 4, Spring Security, JPA və H2/MySQL ilə tam back-end
+                strukturu üçün hazırdır.
+            </p>
+        </div>
+        <div class="footer-right">
+            <div>
+                <h4>Rollar</h4>
+                <ul>
+                    <li>PLATFORM_ADMIN</li>
+                    <li>DEVELOPER</li>
+                    <li>PLAYER</li>
+                </ul>
+            </div>
+            <div>
+                <h4>Texnologiyalar</h4>
+                <ul>
+                    <li>Spring Boot 4.0.2</li>
+                    <li>Spring Security</li>
+                    <li>Spring Data JPA</li>
+                    <li>H2 / MySQL</li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+</div>
+
+<div class="overlay-modal" id="global-modal">
+    <div class="modal-content">
+        <button class="modal-close" id="modal-close">&times;</button>
+        <div id="modal-body"><!-- JS ilə doldurulacaq --></div>
+    </div>
+</div>
+<script src="/js/app.js"></script>
+</body>
+</html>
+

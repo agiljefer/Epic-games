@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giriş - Epic Games Platform</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="page">
+    <header class="header">
+        <div class="logo">
+            <span class="logo-mark">EPIC</span>
+            <span class="logo-text">Games Store</span>
+        </div>
+        <nav class="nav">
+            <a href="/">Ana səhifə</a>
+            <a href="/#catalog">Oyun kataloqu</a>
+            <a href="/#developers">Geliştiricilər</a>
+        </nav>
+        <div class="auth-buttons">
+            <a href="/register.html" class="btn btn-primary">Qeydiyyat</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="section section-split">
+            <div class="section-left">
+                <h2>Hesaba giriş</h2>
+                <p>
+                    Buradan PLAYER, DEVELOPER və ya PLATFORM_ADMIN hesabınıza daxil ola bilərsiniz.
+                    Tədris layihəsi olduğu üçün forma yalnız simulyasiya üçündür.
+                </p>
+                <ul class="feature-list">
+                    <li><span>🔐</span> Spring Security ilə qorunan REST API</li>
+                    <li><span>🎮</span> Alış tarixçəsinə və oyun hesabına çıxış</li>
+                    <li><span>🧾</span> Rollara görə fərqli səlahiyyətlər</li>
+                </ul>
+            </div>
+            <div class="section-right">
+                <div class="panel-card">
+                    <div class="panel-header">
+                        <span>Giriş forması</span>
+                        <span class="status-pill status-pill--player">LOGIN</span>
+                    </div>
+                    <form class="panel-form" id="login-form">
+                        <div class="field">
+                            <label>İstifadəçi adı və ya email</label>
+                            <input type="text" name="username" placeholder="player@example.com" required>
+                        </div>
+                        <div class="field">
+                            <label>Şifrə</label>
+                            <input type="password" name="password" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary full-width">
+                            Giriş et
+                        </button>
+                        <p class="form-note" id="login-message">
+                            Giriş etdikdən sonra əsas səhifəyə yönləndiriləcəksiniz.
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<script>
+    const loginForm = document.getElementById('login-form');
+    const loginMessage = document.getElementById('login-message');
+
+    loginForm.addEventListener('submit', async function (event) {
+        event.preventDefault();
+
+        const formData = new FormData(loginForm);
+        const payload = {
+            username: formData.get('username'),
+            password: formData.get('password')
+        };
+
+        loginMessage.textContent = 'Giriş yoxlanılır...';
+        loginMessage.style.color = '#9ca3af';
+
+        try {
+            const response = await fetch('/api/auth/login', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(payload)
+            });
+
+            const body = await response.json().catch(() => null);
+
+            if (!response.ok || !body || body.success === false) {
+                const msg = body && body.message ? body.message : 'Giriş zamanı xəta baş verdi.';
+                loginMessage.textContent = msg;
+                loginMessage.style.color = '#f97373';
+                return;
+            }
+
+            localStorage.setItem('epicUser', JSON.stringify(body.data));
+            loginMessage.textContent = 'Giriş uğurludur, əsas səhifəyə yönləndirilirsiniz...';
+            loginMessage.style.color = '#4ade80';
+            window.setTimeout(() => {
+                window.location.href = '/';
+            }, 800);
+        } catch (e) {
+            loginMessage.textContent = 'Serverlə əlaqə alınmadı.';
+            loginMessage.style.color = '#f97373';
+        }
+    });
+</script>
+</body>
+</html>
+
